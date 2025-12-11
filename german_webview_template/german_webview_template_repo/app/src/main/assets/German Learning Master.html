@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German Learning Master - A1 to B2</title>
+    <style>
+        :root {
+            --color-primary: #2f80ed;
+            --color-secondary: #27ae60;
+            --color-accent: #e74c3c;
+            --color-warning: #f39c12;
+            --color-success: #27ae60;
+            --color-bg: #f5f7fa;
+            --color-surface: #ffffff;
+            --color-text: #2c3e50;
+            --color-text-light: #7f8c8d;
+            --color-border: #ecf0f1;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-md);
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .level-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            padding: 8px 16px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .level-btn.active {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        .level-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-border);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            color: var(--color-text-light);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--color-text);
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--color-bg);
+            color: var(--color-primary);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #1e5fb8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #20a54d;
+        }
+
+        .btn-accent {
+            background: var(--color-accent);
+        }
+
+        .btn-accent:hover {
+            background: #c0392b;
+        }
+
+        .vocab-item {
+            background: var(--color-surface);
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid var(--color-primary);
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vocab-german {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--color-text);
+        }
+
+        .vocab-english {
+            color: var(--color-text-light);
+            font-size: 14px;
+        }
+
+        .vocab-telugu {
+            color: var(--color-secondary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .game-board {
+            background: var(--color-surface);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--color-text);
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            padding: 12px 16px;
+            background: var(--color-border);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            border-color: var(--color-primary);
+            background: #f0f4ff;
+        }
+
+        .option-btn.correct {
+            background: #d4edda;
+            border-color: var(--color-success);
+            color: #155724;
+        }
+
+        .option-btn.incorrect {
+            background: #f8d7da;
+            border-color: var(--color-accent);
+            color: #721c24;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: var(--color-surface);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--color-text-light);
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .achievement {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--color-surface);
+            border-radius: 8px;
+            margin: 10px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .achievement-icon {
+            font-size: 36px;
+            margin-right: 15px;
+        }
+
+        .achievement-text h4 {
+            margin-bottom: 5px;
+        }
+
+        .achievement-text p {
+            font-size: 12px;
+            color: var(--color-text-light);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-surface);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-text-light);
+            border: none;
+            background: none;
+        }
+
+        .content-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            background: var(--color-bg);
+            border-radius: 8px;
+        }
+
+        .content-icon {
+            font-size: 24px;
+        }
+
+        .content-info h4 {
+            margin-bottom: 3px;
+            font-size: 14px;
+        }
+
+        .content-info p {
+            font-size: 12px;
+            color: var(--color-text-light);
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🇩🇪 German Learning Master</h1>
+            <p style="opacity: 0.9; margin-bottom: 15px;">Learn German from A1 to B2 with Telugu Stories, Movies, Podcasts, Songs & Games</p>
+            <div class="level-selector">
+                <button class="level-btn active" data-level="A1">A1 (Beginner)</button>
+                <button class="level-btn" data-level="A2">A2 (Elementary)</button>
+                <button class="level-btn" data-level="B1">B1 (Intermediate)</button>
+                <button class="level-btn" data-level="B2">B2 (Upper Intermediate)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="wordCount">0</div>
+                <div class="stat-label">Words Learned</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="streak">0</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="level">A1</div>
+                <div class="stat-label">Current Level</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="vocabulary">📚 Vocabulary</button>
+            <button class="tab-btn" data-tab="games">🎮 Games</button>
+            <button class="tab-btn" data-tab="content">📺 Content</button>
+            <button class="tab-btn" data-tab="achievements">🏆 Achievements</button>
+        </div>
+
+        <!-- Vocabulary Tab -->
+        <div id="vocabulary" class="tab-content active">
+            <h2 style="margin-bottom: 20px;">Essential German Vocabulary - A1 Level</h2>
+            <div class="vocab-item">
+                <div>
+                    <div class="vocab-german">Hallo</div>
+                    <div class="vocab-english">Hello</div>
+                    <div class="vocab-telugu">హలో / నమస్కారం</div>
+                </div>
+                <button class="btn btn-secondary">🔊</button>
+            </div>
+            <div class="vocab-item">
+                <div>
+                    <div class="vocab-german">Guten Morgen</div>
+                    <div class="vocab-english">Good Morning</div>
+                    <div class="vocab-telugu">శుభోదయం</div>
+                </div>
+                <button class="btn btn-secondary">🔊</button>
+            </div>
+            <div class="vocab-item">
+                <div>
+                    <div class="vocab-german">Danke</div>
+                    <div class="vocab-english">Thank you</div>
+                    <div class="vocab-telugu">ధన్యవాదాలు</div>
+                </div>
+                <button class="btn btn-secondary">🔊</button>
+            </div>
+            <div class="vocab-item">
+                <div>
+                    <div class="vocab-german">Bitte</div>
+                    <div class="vocab-english">Please</div>
+                    <div class="vocab-telugu">దయచేసి / దాచేసి</div>
+                </div>
+                <button class="btn btn-secondary">🔊</button>
+            </div>
+            <div class="vocab-item">
+                <div>
+                    <div class="vocab-german">Ich heiße</div>
+                    <div class="vocab-english">My name is</div>
+                    <div class="vocab-telugu">నా పేరు</div>
+                </div>
+                <button class="btn btn-secondary">🔊</button>
+            </div>
+            <div class="vocab-item">
+                <div>
+                    <div class="vocab-german">Wie geht es dir?</div>
+                    <div class="vocab-english">How are you?</div>
+                    <div class="vocab-telugu">నీకు ఎలా ఉన్నావు?</div>
+                </div>
+                <button class="btn btn-secondary">🔊</button>
+            </div>
+            <div class="vocab-item">
+                <div>
+                    <div class="vocab-german">Wasser</div>
+                    <div class="vocab-english">Water</div>
+                    <div class="vocab-telugu">నీరు / పానీయం</div>
+                </div>
+                <button class="btn btn-secondary">🔊</button>
+            </div>
+            <div class="vocab-item">
+                <div>
+                    <div class="vocab-german">Brot</div>
+                    <div class="vocab-english">Bread</div>
+                    <div class="vocab-telugu">పური / రొట్టె</div>
+                </div>
+                <button class="btn btn-secondary">🔊</button>
+            </div>
+        </div>
+
+        <!-- Games Tab -->
+        <div id="games" class="tab-content">
+            <div class="grid">
+                <div class="card" onclick="startQuiz()">
+                    <div class="card-icon">❓</div>
+                    <h3>Multiple Choice Quiz</h3>
+                    <p>Test your vocabulary with interactive questions</p>
+                    <div class="badge">A1 - B2</div>
+                    <button class="btn">Start Quiz</button>
+                </div>
+                <div class="card" onclick="startFlashcard()">
+                    <div class="card-icon">🃏</div>
+                    <h3>Flashcard Game</h3>
+                    <p>Flip and match German words with meanings</p>
+                    <div class="badge">Vocabulary</div>
+                    <button class="btn">Play Now</button>
+                </div>
+                <div class="card" onclick="startMatching()">
+                    <div class="card-icon">🔗</div>
+                    <h3>Matching Game</h3>
+                    <p>Connect German words with Telugu meanings</p>
+                    <div class="badge">Interactive</div>
+                    <button class="btn">Play Now</button>
+                </div>
+                <div class="card" onclick="startSentenceBuilder()">
+                    <div class="card-icon">✍️</div>
+                    <h3>Sentence Builder</h3>
+                    <p>Arrange words to form correct sentences</p>
+                    <div class="badge">Grammar</div>
+                    <button class="btn">Play Now</button>
+                </div>
+                <div class="card" onclick="startSpelling()">
+                    <div class="card-icon">🔤</div>
+                    <h3>Spelling Challenge</h3>
+                    <p>Hear German words and spell them correctly</p>
+                    <div class="badge">Listening</div>
+                    <button class="btn">Play Now</button>
+                </div>
+                <div class="card" onclick="startListening()">
+                    <div class="card-icon">👂</div>
+                    <h3>Listening Comprehension</h3>
+                    <p>Listen to German audio and answer questions</p>
+                    <div class="badge">Listening</div>
+                    <button class="btn">Play Now</button>
+                </div>
+            </div>
+
+            <!-- Quiz Game -->
+            <div id="quizGame" class="game-board" style="display: none;">
+                <div style="margin-bottom: 20px;">
+                    <span style="font-weight: 600;">Question <span id="questionNum">1</span> of <span id="totalQuestions">5</span></span>
+                    <div class="progress-bar" style="margin-top: 10px;">
+                        <div class="progress-fill" id="quizProgress" style="width: 20%;"></div>
+                    </div>
+                </div>
+                <div class="question" id="quizQuestion"></div>
+                <div class="options" id="quizOptions"></div>
+                <button class="btn" onclick="nextQuestion()" style="display: none;" id="nextQuizBtn">Next Question</button>
+            </div>
+        </div>
+
+        <!-- Content Tab -->
+        <div id="content" class="tab-content">
+            <h2 style="margin-bottom: 20px;">Learning Resources - Deutsche Kultur mit Telugu</h2>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">📚 German Stories with Telugu Translation</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>"Der kleine Prinz" (The Little Prince)</h3>
+                    <p>Easy German story for beginners with Telugu subtitles</p>
+                    <button class="btn">Read Story</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>Gute Nacht Geschichten (Bedtime Stories)</h3>
+                    <p>Simple fairy tales perfect for A1-A2 learners</p>
+                    <button class="btn">Read Story</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>Märchen aus Deutschland (German Fairy Tales)</h3>
+                    <p>Classic German tales with full Telugu translation</p>
+                    <button class="btn">Read Story</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">🎬 German Movies & TV Shows with Telugu Subtitles</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🎥</div>
+                    <h3>"Goodbye, Lenin!" (B1-B2)</h3>
+                    <p>Political drama with engaging dialogue and culture</p>
+                    <div class="badge">Intermediate</div>
+                    <button class="btn">Watch Trailer</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎥</div>
+                    <h3>"Run Lola Run" (B1)</h3>
+                    <p>Fast-paced thriller with clear, modern German</p>
+                    <div class="badge">Intermediate</div>
+                    <button class="btn">Watch Trailer</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📺</div>
+                    <h3>German Kids' Shows (A1-A2)</h3>
+                    <p>Easy animated series perfect for beginners</p>
+                    <div class="badge">Beginner</div>
+                    <button class="btn">Watch Now</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">🎧 German Podcasts with Telugu Summaries</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🎙️</div>
+                    <h3>"Slow German" Podcast</h3>
+                    <p>News and stories read slowly for learners</p>
+                    <button class="btn">Listen</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎙️</div>
+                    <h3>"Easy German" Conversations</h3>
+                    <p>Real German conversations with transcripts</p>
+                    <button class="btn">Listen</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎙️</div>
+                    <h3>"Deutsche Welle Learning" (DW)</h3>
+                    <p>Professional German learning podcast</p>
+                    <button class="btn">Listen</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">🎵 German Songs for Learning</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🎵</div>
+                    <h3>"Guten Tag" - Greeting Song</h3>
+                    <p>Fun song to learn basic greetings (A1)</p>
+                    <button class="btn">🎶 Play</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎵</div>
+                    <h3>"Die Jahreszeiten" - Seasons Song</h3>
+                    <p>Learn German seasons and weather vocabulary</p>
+                    <button class="btn">🎶 Play</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎵</div>
+                    <h3>"Ich bin ein Berliner" - Famous German Song</h3>
+                    <p>Popular German music for culture learning</p>
+                    <button class="btn">🎶 Play</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Tab -->
+        <div id="achievements" class="tab-content">
+            <h2 style="margin-bottom: 20px;">Your Achievements & Milestones</h2>
+            
+            <div class="achievement">
+                <div class="achievement-icon">🌟</div>
+                <div class="achievement-text">
+                    <h4>First Words</h4>
+                    <p>Learned your first 10 German words - Great start!</p>
+                </div>
+            </div>
+
+            <div class="achievement">
+                <div class="achievement-icon">🔥</div>
+                <div class="achievement-text">
+                    <h4>7-Day Streak</h4>
+                    <p>Studied German for 7 consecutive days</p>
+                </div>
+            </div>
+
+            <div class="achievement">
+                <div class="achievement-icon">📚</div>
+                <div class="achievement-text">
+                    <h4>Vocabulary Master</h4>
+                    <p>Learned 100+ German words</p>
+                </div>
+            </div>
+
+            <div class="achievement">
+                <div class="achievement-icon">🎮</div>
+                <div class="achievement-text">
+                    <h4>Game Master</h4>
+                    <p>Won 50 game challenges</p>
+                </div>
+            </div>
+
+            <div class="achievement">
+                <div class="achievement-icon">🎬</div>
+                <div class="achievement-text">
+                    <h4>Culture Explorer</h4>
+                    <p>Watched a complete German movie or TV episode</p>
+                </div>
+            </div>
+
+            <div class="achievement">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-text">
+                    <h4>Level Up: A1 Complete</h4>
+                    <p>Completed all A1 level lessons - Ready for A2!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeQuiz()">&times;</button>
+            <div id="quizContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        const appState = {
+            currentLevel: 'A1',
+            score: 0,
+            wordsLearned: 0,
+            streak: 3,
+            currentQuestion: 0,
+            quizAnswered: false,
+            quizCorrect: false
+        };
+
+        // Quiz Data
+        const quizzes = {
+            A1: [
+                {
+                    question: 'What does "Hallo" mean?',
+                    options: ['Hello', 'Goodbye', 'Thank you', 'Please'],
+                    correct: 0,
+                    explanation: 'హలో means Hello in German. It\'s used as a greeting.'
+                },
+                {
+                    question: 'How do you say "Thank you" in German?',
+                    options: ['Bitte', 'Danke', 'Guten Tag', 'Auf Wiedersehen'],
+                    correct: 1,
+                    explanation: 'ధన్యవాదాలు - Danke means Thank you.'
+                },
+                {
+                    question: 'What does "Guten Morgen" mean?',
+                    options: ['Good evening', 'Good morning', 'Good night', 'Good afternoon'],
+                    correct: 1,
+                    explanation: 'శుభోదయం - Guten Morgen literally means Good morning.'
+                },
+                {
+                    question: 'How do you ask "How are you?" in German?',
+                    options: ['Was geht?', 'Wie geht es dir?', 'Wie heißt du?', 'Guten Tag!'],
+                    correct: 1,
+                    explanation: 'నీకు ఎలా ఉన్నావు? - Wie geht es dir? is the polite way to ask how someone is.'
+                },
+                {
+                    question: 'What is "Wasser" in English?',
+                    options: ['Food', 'Water', 'Wine', 'Beer'],
+                    correct: 1,
+                    explanation: 'నీరు / పానీయం - Wasser means Water in German.'
+                }
+            ],
+            A2: [
+                {
+                    question: 'Complete: "Ich __ nach Berlin fahren."',
+                    options: ['bin', 'werde', 'habe', 'sein'],
+                    correct: 2,
+                    explanation: 'The correct past tense: "Ich habe nach Berlin fahren."'
+                },
+                {
+                    question: 'How do you say "I like pizza"?',
+                    options: ['Ich bin Pizza', 'Ich habe Pizza', 'Ich mag Pizza', 'Ich esse Pizza'],
+                    correct: 2,
+                    explanation: 'నాకు pizza ఇష్టం - Ich mag Pizza is the correct way to say you like something.'
+                },
+                {
+                    question: 'What does "Augenzahl" mean?',
+                    options: ['Eye count', 'Number', 'Letter', 'Sound'],
+                    correct: 0,
+                    explanation: 'Eye count - Auge (eye) + Zahl (number/count)'
+                },
+                {
+                    question: 'Which is formal "you"?',
+                    options: ['du', 'ihr', 'Sie', 'dir'],
+                    correct: 2,
+                    explanation: 'Sie (capital S) is the formal way to address someone respectfully.'
+                },
+                {
+                    question: 'Complete: "Das ist ____ Buch."',
+                    options: ['ein', 'eine', 'einen', 'einem'],
+                    correct: 0,
+                    explanation: 'Das Buch is neuter, so the article is "ein".'
+                }
+            ]
+        };
+
+        // Event Listeners
+        document.querySelectorAll('.level-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                appState.currentLevel = e.target.dataset.level;
+                updateLevel();
+            });
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                e.target.classList.add('active');
+                document.getElementById(e.target.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Functions
+        function updateLevel() {
+            document.getElementById('level').textContent = appState.currentLevel;
+        }
+
+        function startQuiz() {
+            appState.currentQuestion = 0;
+            appState.quizAnswered = false;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const quiz = quizzes[appState.currentLevel];
+            if (!quiz) return;
+            
+            const q = quiz[appState.currentQuestion];
+            document.getElementById('quizQuestion').textContent = q.question;
+            document.getElementById('questionNum').textContent = appState.currentQuestion + 1;
+            document.getElementById('totalQuestions').textContent = quiz.length;
+            document.getElementById('quizProgress').style.width = ((appState.currentQuestion + 1) / quiz.length * 100) + '%';
+            
+            const optionsHtml = q.options.map((opt, idx) => 
+                `<button class="option-btn" onclick="selectAnswer(${idx})">${opt}</button>`
+            ).join('');
+            document.getElementById('quizOptions').innerHTML = optionsHtml;
+            
+            document.getElementById('nextQuizBtn').style.display = 'none';
+            document.getElementById('quizGame').style.display = 'block';
+            appState.quizAnswered = false;
+        }
+
+        function selectAnswer(idx) {
+            const quiz = quizzes[appState.currentLevel];
+            const q = quiz[appState.currentQuestion];
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            appState.quizAnswered = true;
+            appState.quizCorrect = idx === q.correct;
+            
+            buttons.forEach((btn, i) => {
+                if (i === q.correct) btn.classList.add('correct');
+                if (i === idx && idx !== q.correct) btn.classList.add('incorrect');
+            });
+            
+            if (appState.quizCorrect) {
+                appState.score += 10;
+                appState.wordsLearned += 2;
+            }
+            
+            const nextBtn = document.getElementById('nextQuizBtn');
+            nextBtn.style.display = 'block';
+            nextBtn.textContent = appState.currentQuestion < quiz.length - 1 ? 'Next Question' : 'Finish Quiz';
+        }
+
+        function nextQuestion() {
+            const quiz = quizzes[appState.currentLevel];
+            appState.currentQuestion++;
+            if (appState.currentQuestion < quiz.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            document.getElementById('quizGame').innerHTML = `
+                <div style="text-align: center; padding: 30px;">
+                    <h2>Quiz Complete! 🎉</h2>
+                    <p style="font-size: 20px; margin: 20px 0;">Your Score: <strong style="color: var(--color-primary);">${appState.score} Points</strong></p>
+                    <button class="btn" onclick="location.reload()">Try Again</button>
+                </div>
+            `;
+        }
+
+        function closeQuiz() {
+            document.getElementById('quizModal').classList.remove('active');
+            document.getElementById('quizGame').style.display = 'none';
+        }
+
+        function startFlashcard() {
+            alert('Flashcard game - Flip cards to match German words with meanings. (Interactive feature)');
+        }
+
+        function startMatching() {
+            alert('Matching game - Connect German words with Telugu meanings. (Interactive feature)');
+        }
+
+        function startSentenceBuilder() {
+            alert('Sentence Builder - Arrange words to form correct German sentences. (Interactive feature)');
+        }
+
+        function startSpelling() {
+            alert('Spelling Challenge - Hear German words and spell them correctly. (Interactive feature)');
+        }
+
+        function startListening() {
+            alert('Listening Comprehension - Listen to German audio and answer questions. (Interactive feature)');
+        }
+
+        // Initialize
+        updateLevel();
+        document.getElementById('wordCount').textContent = appState.wordsLearned;
+        document.getElementById('score').textContent = appState.score;
+        document.getElementById('streak').textContent = appState.streak;
+    </script>
+</body>
+</html>
